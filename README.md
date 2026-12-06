@@ -59,3 +59,24 @@ AgriSupply Intelligence aims to develop an ML-powered decision-support platform 
 - [ ] MLOps monitoring and automated retraining
 - [ ] Streamlit dashboard
 
+## 📊 Dataset Sources
+
+Planned data sources include:
+
+- India Meteorological Department (IMD)
+- Directorate of Economics and Statistics
+- AGMARKNET
+- data.gov.in
+- Unified Portal for Agricultural Statistics (UPAg)
+
+## 📌 Project Status
+
+🚧 In Development
+
+This project is being developed incrementally, beginning with Machine Learning fundamentals and progressing towards a complete, deployed ML engineering system.
+
+## 👨‍💻 Author
+
+**Sujith Varma**
+
+Machine Learning | Generative AI | Applied AI Engineering
