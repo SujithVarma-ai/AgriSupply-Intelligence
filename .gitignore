@@ -13,7 +13,6 @@ __pycache__/
 .vscode/
 .ipynb_checkpoints/
 
-# Initial model artifacts
 models/initial_*.joblib
 models/best_initial_model.joblib
 
