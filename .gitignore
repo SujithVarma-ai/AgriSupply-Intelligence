@@ -1,4 +1,4 @@
-# Virtual environments
+# Python virtual environments
 .venv/
 venv/
 
@@ -13,7 +13,7 @@ __pycache__/
 .vscode/
 .ipynb_checkpoints/
 
-# Unnecessary initial model artifacts
+# Initial model artifacts
 models/initial_*.joblib
 models/best_initial_model.joblib
 
