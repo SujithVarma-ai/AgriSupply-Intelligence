@@ -1,0 +1,2 @@
+Model,max_depth,min_samples_split,min_samples_leaf,MAE,MSE,RMSE,R2,Huber_Loss
+Decision Tree Regressor,20,10,5,213737.46147728653,39229108460548.84,6263314.494782203,0.9087447484461363,20942685122.946327

@@ -1,0 +1,23 @@
+# Virtual environments
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment variables
+.env
+
+# IDE and notebook files
+.vscode/
+.ipynb_checkpoints/
+
+# Unnecessary initial model artifacts
+models/initial_*.joblib
+models/best_initial_model.joblib
+
+# Unnecessary old reports
+reports/model_internals.json
+reports/validation_error_analysis.csv
+reports/best_model_yearly_performance.csv

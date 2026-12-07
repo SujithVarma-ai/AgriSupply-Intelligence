@@ -1,0 +1,40 @@
+{
+    "best_model": "decision_tree",
+    "selection_metric": "validation_MAE",
+    "validation_MAE": 296871.4704821057,
+    "test_data_used": false,
+    "training_years": [
+        1997,
+        1998,
+        1999,
+        2000,
+        2001,
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009
+    ],
+    "validation_years": [
+        2010,
+        2011
+    ],
+    "features": [
+        "crop_year",
+        "area_log1p",
+        "production_lag_1_observation",
+        "production_lag_2_observation",
+        "production_rolling_mean_3",
+        "yield_lag_1_observation",
+        "yield_rolling_mean_3",
+        "lag_1_year_gap",
+        "state",
+        "district",
+        "season",
+        "crop"
+    ],
+    "target": "production"
+}

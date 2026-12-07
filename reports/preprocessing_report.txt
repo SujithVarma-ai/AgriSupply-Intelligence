@@ -1,0 +1,56 @@
+
+AGRISUPPLY INTELLIGENCE
+PREPROCESSING PREPARATION REPORT
+
+Dataset shape: (242361, 7)
+
+Feature columns:
+['crop_year', 'area', 'state', 'district', 'season', 'crop']
+
+Target column:
+production
+
+Numerical features:
+['crop_year', 'area']
+
+Categorical features:
+['state', 'district', 'season', 'crop']
+
+Feature matrix shape: (242361, 6)
+Target vector shape: (242361,)
+
+Missing values:
+crop_year    0
+area         0
+state        0
+district     0
+season       0
+crop         0
+
+Target statistics:
+count    2.423610e+05
+mean     5.825034e+05
+std      1.706581e+07
+min      0.000000e+00
+25%      8.800000e+01
+50%      7.290000e+02
+75%      7.023000e+03
+max      1.250800e+09
+
+Preprocessing pipeline:
+ColumnTransformer(transformers=[('numerical',
+                                 Pipeline(steps=[('imputer',
+                                                  SimpleImputer(strategy='median')),
+                                                 ('scaler', StandardScaler())]),
+                                 ['crop_year', 'area']),
+                                ('categorical',
+                                 Pipeline(steps=[('imputer',
+                                                  SimpleImputer(strategy='most_frequent')),
+                                                 ('encoder',
+                                                  OneHotEncoder(handle_unknown='ignore'))]),
+                                 ['state', 'district', 'season', 'crop'])])
+
+NOTE:
+The preprocessing pipeline has NOT been fitted.
+It must be fitted only on training data after
+the train/validation/test split.

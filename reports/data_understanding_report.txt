@@ -1,0 +1,95 @@
+
+1. DATASET DIMENSIONS
+Rows: 246091
+Columns: 7
+
+2. COLUMN NAMES
+['state', 'district', 'crop_year', 'season', 'crop', 'area', 'production']
+
+3. DATA TYPES
+state             str
+district          str
+crop_year       int64
+season            str
+crop              str
+area          float64
+production    float64
+dtype: object
+
+4. DATASET INFORMATION
+None
+
+5. MISSING VALUES
+            missing_count  missing_percentage
+state                   0                0.00
+district                0                0.00
+crop_year               0                0.00
+season                  0                0.00
+crop                    0                0.00
+area                    0                0.00
+production           3730                1.52
+
+6. DUPLICATE RECORDS
+Duplicate rows: 0
+
+7. NUMERICAL STATISTICS
+               count           mean           std      min     25%     50%     75%           max
+crop_year   246091.0    2005.643018  4.952164e+00  1997.00  2002.0  2006.0  2010.0  2.015000e+03
+area        246091.0   12002.820864  5.052340e+04     0.04    80.0   582.0  4392.0  8.580100e+06
+production  242361.0  582503.442251  1.706581e+07     0.00    88.0   729.0  7023.0  1.250800e+09
+
+8. CATEGORICAL STATISTICS
+           count unique            top   freq
+state     246091     33  Uttar Pradesh  33306
+district  246091    646        BIJAPUR    945
+season    246091      6    Kharif       95951
+crop      246091    124           Rice  15104
+
+9. UNIQUE VALUES
+production    51627
+area          38442
+district        646
+crop            124
+state            33
+crop_year        19
+season            6
+dtype: int64
+
+10. POTENTIAL NUMERICAL OUTLIERS
+crop_year: 0 potential outliers
+area: 40705 potential outliers
+production: 42390 potential outliers
+
+11. CROP DISTRIBUTION
+crop
+Rice                     15104
+Maize                    13947
+Moong(Green Gram)        10318
+Urad                      9850
+Sesamum                   9046
+Groundnut                 8834
+Sugarcane                 7921
+Wheat                     7899
+Rapeseed &Mustard         7592
+Arhar/Tur                 7578
+Gram                      7361
+Jowar                     7065
+Onion                     7012
+Potato                    6931
+Dry chillies              6489
+Sunflower                 5571
+Bajra                     5427
+Small millets             4652
+Peas & beans (Pulses)     4524
+Cotton(lint)              4518
+Name: count, dtype: int64
+
+12. SEASON DISTRIBUTION
+season
+Kharif         95951
+Rabi           66987
+Whole Year     57305
+Summer         14841
+Winter          6058
+Autumn          4949
+Name: count, dtype: int64

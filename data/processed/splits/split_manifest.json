@@ -1,0 +1,39 @@
+{
+    "strategy": "chronological",
+    "target": "production",
+    "numerical_features": [
+        "crop_year",
+        "area_log1p",
+        "production_lag_1_observation",
+        "production_lag_2_observation",
+        "production_rolling_mean_3",
+        "yield_lag_1_observation",
+        "yield_rolling_mean_3",
+        "lag_1_year_gap"
+    ],
+    "categorical_features": [
+        "state",
+        "district",
+        "season",
+        "crop"
+    ],
+    "train_end_year": 2009,
+    "validation_end_year": 2011,
+    "splits": {
+        "train": {
+            "rows": 176742,
+            "start_year": 1997,
+            "end_year": 2009
+        },
+        "validation": {
+            "rows": 27584,
+            "start_year": 2010,
+            "end_year": 2011
+        },
+        "test": {
+            "rows": 38035,
+            "start_year": 2012,
+            "end_year": 2015
+        }
+    }
+}

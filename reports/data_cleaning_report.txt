@@ -1,0 +1,37 @@
+AGRISUPPLY INTELLIGENCE
+DATA CLEANING REPORT
+
+Original rows: 246091
+Final rows: 242361
+
+Rows removed:
+- Exact duplicates: 0
+- Missing essential identifiers: 0
+- Missing or invalid production target: 3730
+
+Missing values before cleaning:
+state            0
+district         0
+crop_year        0
+season           0
+crop             0
+area             0
+production    3730
+
+Remaining duplicates: 0
+
+Missing area values preserved: 0
+
+Final dataset shape: (242361, 7)
+
+Final data types:
+state          string
+district       string
+crop_year       int64
+season         string
+crop           string
+area          Float64
+production    Float64
+
+Cleaned dataset:
+C:\Users\nraja\Downloads\AgriSupply-Intelligence\data\processed\crop_production_cleaned.csv

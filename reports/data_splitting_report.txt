@@ -1,0 +1,26 @@
+AGRISUPPLY INTELLIGENCE
+CHRONOLOGICAL DATA SPLIT REPORT
+
+Original dataset rows: 242361
+Unique crop years: 19
+
+TRAIN DATASET
+Rows: 176742
+Percentage of rows: 72.93%
+Start year: 1997
+End year: 2009
+Unique years: 13
+
+VALIDATION DATASET
+Rows: 27584
+Percentage of rows: 11.38%
+Start year: 2010
+End year: 2011
+Unique years: 2
+
+TEST DATASET
+Rows: 38035
+Percentage of rows: 15.69%
+Start year: 2012
+End year: 2015
+Unique years: 4

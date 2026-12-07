@@ -1,0 +1,42 @@
+
+AGRISUPPLY INTELLIGENCE
+FEATURE ENGINEERING REPORT
+
+Input rows: 242361
+Output rows: 242361
+
+Input columns: 7
+Output columns: 16
+
+First crop year: 1997
+Last crop year: 2015
+
+Grouping columns:
+['state', 'district', 'crop', 'season']
+
+Engineered features:
+['crop_yield', 'area_log1p', 'production_lag_1_observation', 'production_lag_2_observation', 'yield_lag_1_observation', 'production_rolling_mean_3', 'yield_rolling_mean_3', 'lag_1_year_gap']
+
+Missing engineered values:
+crop_yield                          0
+area_log1p                          0
+production_lag_1_observation    32657
+production_lag_2_observation    58766
+yield_lag_1_observation         32657
+production_rolling_mean_3       32657
+yield_rolling_mean_3            32657
+lag_1_year_gap                  32657
+
+Feature dataset shape:
+(242361, 16)
+
+Feature dataset saved at:
+C:\Users\nraja\Downloads\AgriSupply-Intelligence\data\processed\crop_production_features.csv
+
+IMPORTANT:
+- Current crop_yield is target-derived.
+- Current production is the target.
+- Historical features use shift before rolling.
+- Lag 1 means previous available observation,
+  not necessarily previous calendar year.
+- Duplicate business keys are not silently aggregated.
