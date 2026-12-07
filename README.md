@@ -34,15 +34,16 @@ Developed a machine learning pipeline to estimate agricultural production using 
 
 **Implementation highlights:**
 
-- Historical agricultural data preprocessing and cleaning.
-- Exploratory data analysis and feature engineering.
-- Lag-based features and rolling statistical features.
-- Chronological train, validation, and test splitting.
-- Baseline model development and comparison.
-- Training and evaluation of multiple regression algorithms.
-- Hyperparameter tuning using validation data.
-- Final model selection and evaluation on an untouched test set.
-- Model serialization for future predictions.
+- Cleaned the historical agricultural data.
+- Studied and understood the data using graphs and analysis.
+- Created new useful features from existing data.
+- Used previous years' data to help make predictions.
+- Split the data into training, validation, and testing sets.
+- Tested a simple model as a starting point.
+- Trained and compared different ML models.
+- Improved model performance by tuning settings.
+- Selected the best model and tested it on new data.
+- Saved the final model for future predictions.
 
 **Models evaluated:**
 
