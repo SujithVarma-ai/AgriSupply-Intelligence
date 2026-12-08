@@ -1,0 +1,31 @@
+module1_crop,category,ceda_commodity,ceda_id,status
+Paddy,Cereal,Paddy(Dhan)(Common),2,MATCHED
+Rice,Cereal,Rice,3,MATCHED
+Wheat,Cereal,Wheat,1,MATCHED
+Maize,Cereal,Maize,4,MATCHED
+Jowar,Cereal,Jowar(Sorghum),5,MATCHED
+Bajra,Cereal,Bajra(Pearl Millet/Cumbu),28,MATCHED
+Barley,Cereal,Barley (Jau),29,MATCHED
+Ragi,Millet,Ragi (Finger Millet),30,MATCHED
+Small millets,Millet,,,NOT FOUND - REVIEW
+Samai,Millet,Same/Savi,122,MATCHED
+Korra,Millet,Foxtail Millet(Navane),121,MATCHED
+Varagu,Millet,Kodo Millet(Varagu),117,MATCHED
+Other Cereals & Millets,Millet,,,NOT FOUND - REVIEW
+Arhar/Tur,Pulse,Arhar (Tur/Red Gram)(Whole),49,MATCHED
+Blackgram,Pulse,Black Gram (Urd Beans)(Whole),8,MATCHED
+Cowpea(Lobia),Pulse,Cowpea (Lobia/Karamani),92,MATCHED
+Gram,Pulse,Bengal Gram(Gram)(Whole),6,MATCHED
+Horse-gram,Pulse,Kulthi(Horse Gram),114,MATCHED
+Khesari,Pulse,,,NOT FOUND - REVIEW
+Lentil,Pulse,Lentil (Masur)(Whole),63,MATCHED
+Masoor,Pulse,Lentil (Masur)(Whole),63,MATCHED
+Moong(Green Gram),Pulse,Green Gram (Moong)(Whole),9,MATCHED
+Moth,Pulse,Moath Dal,95,MATCHED
+Other Kharif pulses,Pulse,,,NOT FOUND - REVIEW
+Peas & beans (Pulses),Pulse,,,NOT FOUND - REVIEW
+Rajmash Kholar,Pulse,,,NOT FOUND - REVIEW
+Ricebean (nagadal),Pulse,,,NOT FOUND - REVIEW
+Urad,Pulse,,,NOT FOUND - REVIEW
+other misc. pulses,Pulse,,,NOT FOUND - REVIEW
+Lab-Lab,Pulse,,,NOT FOUND - REVIEW
