@@ -2,22 +2,21 @@
 
 ### India-Wide Agricultural Production Forecasting, Market Arrival Forecasting, Supply Risk Prediction & Inventory Optimization
 
-An end-to-end Machine Learning Engineering project designed to address agricultural supply-chain challenges in India through predictive analytics, forecasting, risk assessment, and data-driven inventory decisions.
+An end-to-end Machine Learning Engineering project designed to address agricultural supply-chain challenges in India through predictive analytics, forecasting, risk assessment, and inventory optimization.
 
 ## 🎯 Problem Statement
 
 Agricultural supply chains face challenges such as unpredictable crop production, seasonal fluctuations, regional supply imbalances, changing market arrivals, and inefficient inventory management.
 
-**AgriSupply Intelligence** aims to build an ML-powered decision-support system that uses historical agricultural and market data to forecast production and market arrivals, identify potential supply risks, and recommend optimized inventory decisions.
+AgriSupply Intelligence aims to develop an ML-powered decision-support system to forecast agricultural production and market arrivals, identify potential supply risks, and support inventory decisions.
 
 ## 🎯 Project Objectives
 
-- Forecast agricultural production using historical agricultural data.
-- Forecast food-grain market arrivals using historical market data.
-- Identify potential regional agricultural supply risks.
-- Recommend inventory levels, safety stock, and reorder quantities.
-- Build reproducible and modular machine learning pipelines.
-- Apply ML engineering and MLOps practices to model development and deployment.
+- Forecast agricultural production.
+- Forecast food-grain market arrivals.
+- Identify potential regional supply risks.
+- Recommend inventory levels and reorder quantities.
+- Develop modular and reproducible ML pipelines.
 
 ## 🧠 Machine Learning Modules
 
@@ -26,27 +25,13 @@ Agricultural supply chains face challenges such as unpredictable crop production
 | 1 | Agricultural Production Forecasting | Regression | ✅ Completed |
 | 2 | Food-Grain Market Arrival Forecasting | Regression / Time Series | 🚧 In Progress |
 | 3 | Agricultural Supply Risk Prediction | Classification | 📅 Planned |
-| 4 | Inventory Optimization | Optimization / Decision Support | 📅 Planned |
+| 4 | Inventory Optimization | Optimization | 📅 Planned |
 
 ## ✅ Module 1: Agricultural Production Forecasting
 
-Developed a machine learning pipeline to estimate agricultural production using historical district-level agricultural statistics.
-
-**Implementation highlights:**
-
-- Cleaned the historical agricultural data.
-- Studied and understood the data using graphs and analysis.
-- Created new useful features from existing data.
-- Used previous years' data to help make predictions.
-- Split the data into training, validation, and testing sets.
-- Tested a simple model as a starting point.
-- Trained and compared different ML models.
-- Improved model performance by tuning settings.
-- Selected the best model and tested it on new data.
-- Saved the final model for future predictions.
+Developed a machine learning pipeline to forecast agricultural production using historical district-level agricultural statistics.
 
 **Models evaluated:**
-
 - Dummy Regressor
 - Linear Regression
 - Decision Tree Regressor
@@ -57,60 +42,111 @@ Developed a machine learning pipeline to estimate agricultural production using 
 
 **Final selected model:** Decision Tree Regressor
 
-**Evaluation metrics:** MAE, MSE, RMSE, R², and Huber Loss.
+**Evaluation metrics:** MAE, MSE, RMSE, R², Huber Loss.
 
 **Model artifact:** `models/final_production_model.joblib`
 
-*Note: The historical dataset currently ends in 2015. Predictions for later years are experimental estimates and should not be interpreted as validated future forecasts.*
+**Module 1 files:**
+
+```text
+src/
+├── __init__.py
+├── data_cleaning.py
+├── data_splitting.py
+├── data_understanding.py
+├── data_utils.py
+├── feature_engineering.py
+├── final_model_evaluation.py
+├── loss_functions.py
+├── model_training.py
+├── optimization_analysis.py
+├── predict_production.py
+├── prepare_data.py
+└── preprocessing.py
+```
+
+**Dataset and outputs:**
+
+```text
+data/
+├── raw/
+│   └── crop_production.csv
+└── processed/
+    ├── crop_production_cleaned.csv
+    ├── crop_production_features.csv
+    └── splits/
+        ├── train.csv
+        ├── validation.csv
+        └── test.csv
+
+models/
+└── final_production_model.joblib
+
+reports/
+├── best_initial_model.json
+├── best_model_yearly_performance.csv
+├── data_cleaning_report.txt
+├── data_splitting_report.txt
+├── data_understanding_report.txt
+├── feature_engineering_report.txt
+├── final_model_evaluation.csv
+├── hyperparameter_experiments.csv
+├── model_comparison.csv
+├── model_internals.json
+├── preprocessing_report.txt
+├── validation_error_analysis.csv
+├── validation_predictions.csv
+└── year_wise_production_statistics.csv
+```
+
+*Note: The historical dataset currently ends in 2015. Predictions for later years are experimental estimates, not validated future forecasts.*
+
+## 🚧 Module 2: Food-Grain Market Arrival Forecasting
+
+Forecasting food-grain market arrivals using historical agricultural market data.
+
+## 📅 Module 3: Agricultural Supply Risk Prediction
+
+Identifying potential regional supply risks using agricultural production and market information.
+
+## 📅 Module 4: Inventory Optimization
+
+Developing inventory recommendations, safety stock calculations, and reorder quantity optimization.
 
 ## 🛠️ Technology Stack
 
-| Category | Technologies |
-|---|---|
-| Programming | Python, SQL |
-| Data Processing | Pandas, NumPy |
-| Machine Learning | Scikit-learn, XGBoost, LightGBM, CatBoost |
-| Model Persistence | Joblib |
-| Data Visualization | Matplotlib, Seaborn |
-| Version Control | Git, GitHub |
+- **Programming:** Python, SQL
+- **Data Processing:** Pandas, NumPy
+- **Machine Learning:** Scikit-learn, XGBoost, LightGBM, CatBoost
+- **Visualization:** Matplotlib, Seaborn
+- **Model Persistence:** Joblib
+- **Version Control:** Git, GitHub
 
-**Planned engineering tools:** MLflow, FastAPI, Docker, AWS, GitHub Actions, and Streamlit.
+**Planned tools:** MLflow, FastAPI, Docker, AWS, GitHub Actions, Streamlit.
 
 ## 🏗️ Development Roadmap
 
-- [x] Problem understanding and project architecture
+- [x] Project architecture
 - [x] Module 1: Agricultural production forecasting
-- [x] Data preprocessing and feature engineering for Module 1
-- [x] Regression model comparison and evaluation
-- [x] Hyperparameter tuning and final model selection
-- [x] Final model serialization
-- [ ] Module 2: Food-grain market arrival forecasting
-- [ ] Module 3: Agricultural supply risk prediction
-- [ ] Module 4: Inventory optimization engine
-- [ ] Integrate the four modules into a unified pipeline
-- [ ] MLflow experiment tracking and model registry
-- [ ] FastAPI model-serving integration
+- [x] Data preprocessing and feature engineering
+- [x] Model comparison and evaluation
+- [x] Hyperparameter experimentation and final model selection
+- [x] Model serialization
+- [ ] Module 2: Market arrival forecasting
+- [ ] Module 3: Supply risk prediction
+- [ ] Module 4: Inventory optimization
+- [ ] Unified pipeline integration
+- [ ] MLflow experiment tracking
+- [ ] FastAPI model serving
 - [ ] Docker containerization
 - [ ] AWS deployment
 - [ ] GitHub Actions automation
 - [ ] Monitoring and automated retraining
-- [ ] Streamlit decision-support dashboard
-
-## 📊 Dataset Sources
-
-Potential and current data sources include:
-
-- Open Government Data Platform India — historical agricultural statistics.
-- CEDA Agri-Market Data Portal / AGMARKNET — agricultural market arrivals and prices.
-- Directorate of Economics and Statistics.
-- India Meteorological Department (IMD) — potential weather-related features.
-- Unified Portal for Agricultural Statistics (UPAg).
+- [ ] Streamlit dashboard
 
 ## 📌 Project Status
 
-<badge color="success">Module 1 Completed</badge> <badge color="warning">Overall Project In Development</badge>
-
-The project is being developed incrementally, with each module following a structured machine learning workflow: data collection, preprocessing, feature engineering, model development, evaluation, and eventual integration.
+**Module 1 Completed | Overall Project In Development**
 
 ## 👨‍💻 Author
 
