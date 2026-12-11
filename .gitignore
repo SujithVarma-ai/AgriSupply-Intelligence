@@ -20,3 +20,12 @@ models/best_initial_model.joblib
 reports/model_internals.json
 reports/validation_error_analysis.csv
 reports/best_model_yearly_performance.csv
+
+# Module 2 datasets
+data/raw/market_arrivals.csv
+data/processed/market_arrivals_cleaned.csv
+data/processed/market_arrivals_features.csv
+data/processed/market_arrivals_series.csv
+
+# Large prediction output
+reports/module2/test_predictions.csv
