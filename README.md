@@ -212,11 +212,7 @@ Developing inventory recommendations, safety stock calculations, and reorder qua
 
 - [x] Project architecture
 - [x] Module 1: Agricultural production forecasting
-- [x] Data preprocessing and feature engineering
-- [x] Model comparison and evaluation
-- [x] Hyperparameter experimentation and final model selection
-- [x] Model serialization
-- [ ] Module 2: Market arrival forecasting
+- [x] Module 2: Market arrival forecasting
 - [ ] Module 3: Supply risk prediction
 - [ ] Module 4: Inventory optimization
 - [ ] Unified pipeline integration
@@ -230,7 +226,7 @@ Developing inventory recommendations, safety stock calculations, and reorder qua
 
 ## 📌 Project Status
 
-**Module 1 Completed | Overall Project In Development**
+**Modules 1 & 2 Completed | Overall Project In Development**
 
 ## 👨‍💻 Author
 
