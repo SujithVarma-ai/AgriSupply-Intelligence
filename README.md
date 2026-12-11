@@ -126,7 +126,7 @@ The pipeline consolidates market-level arrival records across nine commodities, 
 
 **Final selected model:** CatBoost Regressor
 
-**Evaluation metrics:** MAE, MSE, RMSE, R².
+**Evaluation metrics:** MAE, RMSE, R².
 
 **Feature engineering:**
 - Date-based features (Year, Month, Day, Day of Week, Day of Year)
