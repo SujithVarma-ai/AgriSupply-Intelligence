@@ -23,7 +23,7 @@ AgriSupply Intelligence aims to develop an ML-powered decision-support system to
 | Module | Component | Approach | Status |
 |---|---|---|---|
 | 1 | Agricultural Production Forecasting | Regression | ✅ Completed |
-| 2 | Food-Grain Market Arrival Forecasting | Regression / Time Series | 🚧 In Progress |
+| 2 | Food-Grain Market Arrival Forecasting | Regression / Time Series | ✅ Completed |
 | 3 | Agricultural Supply Risk Prediction | Classification | 📅 Planned |
 | 4 | Inventory Optimization | Optimization | 📅 Planned |
 
