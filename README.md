@@ -101,9 +101,93 @@ reports/
 
 *Note: The historical dataset currently ends in 2015. Predictions for later years are experimental estimates, not validated future forecasts.*
 
-## 🚧 Module 2: Food-Grain Market Arrival Forecasting
+## ✅ Module 2: Food-Grain Market Arrival Forecasting
 
-Forecasting food-grain market arrivals using historical agricultural market data.
+Developed an end-to-end machine learning pipeline to forecast food-grain market arrivals using historical agricultural market data from Agmarknet.
+
+The pipeline consolidates market-level arrival records across nine commodities, performs data validation and cleaning, aggregates arrivals by market and date, engineers time-based and lag features, and trains regression models.
+
+**Commodities covered:**
+- Arhar (Tur-Red Gram)
+- Black Gram (Urd Beans)
+- Cowpea (Lobia-Karamani)
+- Green Gram (Moong)
+- Lentil (Masur)
+- Maize
+- Rice
+- Soyabean
+- Wheat
+
+**Models evaluated:**
+- Dummy Regressor
+- Decision Tree Regressor
+- XGBoost Regressor
+- CatBoost Regressor
+
+**Final selected model:** CatBoost Regressor
+
+**Evaluation metrics:** MAE, MSE, RMSE, R².
+
+**Feature engineering:**
+- Date-based features (Year, Month, Day, Day of Week, Day of Year)
+- Historical arrival lags (Lag 1, Lag 2, Lag 3)
+- Rolling mean of previous three observations
+- Market-level time-series aggregation
+
+**Prediction inputs:** Commodity, State, District, Market, and Forecast Date.
+
+**Model artifact:** `models/module2/best_market_arrival_model.pkl`
+
+**Module 2 files:**
+
+```text
+src/
+├── download_market_arrivals.py
+├── validate_data.py
+├── clean_data.py
+├── exploratory_analysis.py
+├── feature_engineering2.py
+├── train_model.py
+├── evaluate_model.py
+└── predict_arrivals.py
+```
+
+**Dataset and outputs:**
+
+```text
+data/
+├── raw/
+│   └── market_arrivals.csv
+└── processed/
+    ├── market_arrivals_cleaned.csv
+    ├── market_arrivals_series.csv
+    └── market_arrivals_features.csv
+
+models/
+└── module2/
+    ├── best_market_arrival_model.pkl
+    └── best_model_info.json
+
+reports/
+└── module2/
+    ├── eda/
+    │   ├── commodity_arrivals.csv
+    │   ├── commodity_arrivals.png
+    │   ├── monthly_arrivals.csv
+    │   ├── monthly_arrivals.png
+    │   ├── statistical_summary.csv
+    │   ├── top_states.csv
+    │   └── top_states.png
+    ├── actual_vs_predicted.png
+    ├── final_evaluation.json
+    ├── missing_values.csv
+    ├── model_comparison.csv
+    ├── predicted_market_arrivals.csv
+    ├── residual_distribution.png
+    └── test_metrics.json
+```
+
+*Note: The historical market-arrival dataset covers 2008–2017, with 2017 data available only through June. Predictions for later dates are experimental extrapolations based on historical observations and should not be treated as validated future market forecasts.*
 
 ## 📅 Module 3: Agricultural Supply Risk Prediction
 
