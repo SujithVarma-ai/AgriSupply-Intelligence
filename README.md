@@ -99,6 +99,22 @@ reports/
 └── year_wise_production_statistics.csv
 ```
 
+### Exploratory Data Analysis (EDA)
+
+Performed exploratory data analysis on the feature-engineered agricultural production dataset to understand production patterns, seasonal variations, numerical distributions, and relationships between features.
+
+**Visualisations and Analysis:**
+
+1. **Crop-wise Production Analysis (Bar Chart):** Identified the top 15 crops based on total agricultural production.
+2. **Year-wise Production Trends (Line Chart):** Analysed changes in agricultural production across different years.
+3. **Season-wise Production Analysis (Bar Chart):** Compared agricultural production across different cropping seasons.
+4. **Production Distribution (Histogram with KDE):** Examined the distribution and frequency of agricultural production values.
+5. **Production Outlier Analysis (Box Plot):** Identified potential extreme values in agricultural production.
+6. **Cultivated Area Distribution (Histogram with KDE):** Analysed the distribution of cultivated agricultural area.
+7. **Feature Correlation Analysis (Heatmap):** Examined correlations among numerical features, including production, area, crop yield, lag features, and rolling averages.
+
+**Libraries Used:** Pandas, Matplotlib, and Seaborn.
+
 *Note: The historical dataset currently ends in 2015. Predictions for later years are experimental estimates, not validated future forecasts.*
 
 ## ✅ Module 2: Food-Grain Market Arrival Forecasting
