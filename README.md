@@ -203,6 +203,25 @@ reports/
     └── test_metrics.json
 ```
 
+### Exploratory Data Analysis (EDA)
+
+Performed exploratory data analysis on the cleaned food-grain market arrivals dataset to understand commodity-wise arrival patterns, geographical variations, temporal trends, numerical distributions, and relationships between features.
+
+**Visualisations and Analysis:**
+
+1. **Commodity-wise Arrival Analysis (Bar Chart):** Identified the top 15 commodities based on total market arrivals.
+2. **Monthly Arrival Trends (Line Chart):** Analysed monthly patterns and variations in market arrivals.
+3. **State-wise Arrival Analysis (Bar Chart):** Identified the top 15 states based on total market arrivals.
+4. **Market Arrival Distribution (Histogram with KDE):** Examined the distribution and frequency of market arrival quantities.
+5. **Market Arrival Outlier Analysis (Box Plot):** Identified potential extreme values in market arrival observations.
+6. **Commodity-wise Arrival Distribution (Box Plot):** Compared arrival distributions across the top 10 commodities.
+7. **Arrival Trends Over Time (Scatter Plot):** Investigated variations in market arrivals across reported dates.
+8. **Year-wise Arrival Trends (Line Chart):** Analysed changes in total market arrivals across different years.
+9. **Commodity Contribution Analysis (Pie Chart):** Examined the contribution of individual commodities to total market arrivals.
+10. **Feature Correlation Analysis (Heatmap):** Examined correlations among available numerical features.
+
+**Libraries Used:** Pandas, Matplotlib, and Seaborn.
+
 *Note: The historical market-arrival dataset covers 2008–2017, with 2017 data available only through June. Predictions for later dates are experimental extrapolations based on historical observations and should not be treated as validated future market forecasts.*
 
 ## 📅 Module 3: Agricultural Supply Risk Prediction
