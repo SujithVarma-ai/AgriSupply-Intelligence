@@ -1,119 +1,364 @@
-from pathlib import Path
-import joblib
+
 import pandas as pd
+import numpy as np
+import torch
+import torch.nn as nn
+import joblib
 import matplotlib.pyplot as plt
+import seaborn as sns
+import os
+import pickle
 
 from sklearn.metrics import (
     accuracy_score,
-    precision_score,
-    recall_score,
-    f1_score,
-    classification_report,
-    ConfusionMatrixDisplay
+    confusion_matrix,
+    classification_report
 )
 
-ROOT = Path(__file__).resolve().parents[2]
 
-MODEL_DIR = ROOT / "models/module3"
-CANDIDATES_PATH = MODEL_DIR / "candidate_models.joblib"
-FINAL_MODEL_PATH = MODEL_DIR / "final_supply_risk_model.joblib"
+# ============================================================
+# 1. LOAD DATASET
+# ============================================================
 
-REPORT_DIR = ROOT / "reports/module3/evaluation"
+df = pd.read_csv("data/processed/supply_risk_features.csv")
+
+print("Dataset shape:", df.shape)
 
 
-def main():
-    if not CANDIDATES_PATH.exists():
-        raise FileNotFoundError(
-            "Run model_training.py before model evaluation."
-        )
+# ============================================================
+# 2. LOAD SAVED PREPROCESSING OBJECTS
+# ============================================================
 
-    artifacts = joblib.load(CANDIDATES_PATH)
+label_encoder = joblib.load("models/module3/label_encoder.pkl")
+scaler = joblib.load("models/module3/scaler.pkl")
 
-    models = artifacts["models"]
-    X_test = artifacts["X_test"]
-    y_test = artifacts["y_test"]
-    features = artifacts["features"]
+feature_columns = joblib.load(
+    "models/module3/feature_columns.pkl"
+)
 
-    results = []
-    best_name = None
-    best_score = -1
-    best_pipeline = None
-    best_predictions = None
+numeric_cols = joblib.load(
+    "models/module3/numeric_columns.pkl"
+)
 
-    REPORT_DIR.mkdir(parents=True, exist_ok=True)
+categorical_cols = joblib.load(
+    "models/module3/categorical_columns.pkl"
+)
 
-    for name, item in models.items():
-        pipeline = item["pipeline"]
-        predictions = pipeline.predict(X_test)
+numeric_medians = joblib.load(
+    "models/module3/numeric_medians.pkl"
+)
 
-        accuracy = accuracy_score(y_test, predictions)
-        precision = precision_score(
-            y_test, predictions, average="macro", zero_division=0
-        )
-        recall = recall_score(
-            y_test, predictions, average="macro", zero_division=0
-        )
-        macro_f1 = f1_score(
-            y_test, predictions, average="macro", zero_division=0
-        )
 
-        results.append({
-            "Model": name,
-            "Accuracy": accuracy,
-            "Precision": precision,
-            "Recall": recall,
-            "Macro_F1": macro_f1
-        })
+# ============================================================
+# 3. RECREATE CHRONOLOGICAL TEST SPLIT
+# ============================================================
 
-        print(f"\n{name}")
-        print(classification_report(
-            y_test, predictions, zero_division=0
-        ))
+years = sorted(df["crop_year"].unique())
 
-        if macro_f1 > best_score:
-            best_score = macro_f1
-            best_name = name
-            best_pipeline = pipeline
-            best_predictions = predictions
+train_end = int(len(years) * 0.70)
+val_end = int(len(years) * 0.80)
 
-    results_df = pd.DataFrame(results).sort_values(
-        "Macro_F1", ascending=False
+train_years = years[:train_end]
+test_years = years[val_end:]
+
+train_mask = df["crop_year"].isin(train_years)
+test_mask = df["crop_year"].isin(test_years)
+
+X_train = df.loc[train_mask].drop(
+    columns=["supply_risk"]
+).copy()
+
+X_test = df.loc[test_mask].drop(
+    columns=["supply_risk"]
+).copy()
+
+y_test = df.loc[test_mask, "supply_risk"]
+
+print("\nTraining years:", min(train_years), "to", max(train_years))
+print("Testing years:", min(test_years), "to", max(test_years))
+print("Test samples:", len(X_test))
+
+
+# ============================================================
+# 4. HANDLE MISSING AND INFINITE VALUES
+# ============================================================
+
+X_test.replace([np.inf, -np.inf], np.nan, inplace=True)
+
+for col in numeric_cols:
+    X_test[col] = X_test[col].fillna(
+        numeric_medians[col]
     )
 
-    results_df.to_csv(
-        REPORT_DIR / "model_comparison.csv", index=False
+for col in categorical_cols:
+    X_test[col] = X_test[col].fillna("Unknown")
+
+
+# ============================================================
+# 5. ONE-HOT ENCODING
+# ============================================================
+
+X_test = pd.get_dummies(X_test)
+
+X_test = X_test.reindex(
+    columns=feature_columns,
+    fill_value=0
+)
+
+
+# ============================================================
+# 6. PREPARE MODEL INPUTS
+# ============================================================
+
+# Unscaled features for Random Forest
+X_test_unscaled = X_test.to_numpy(dtype=np.float32)
+
+# Scaled features for ANN and XGBoost
+X_test_scaled = scaler.transform(X_test)
+
+# Encode target labels
+y_test_encoded = label_encoder.transform(y_test)
+
+# Convert to PyTorch tensor for ANN
+X_test_tensor = torch.tensor(
+    X_test_scaled,
+    dtype=torch.float32
+)
+
+
+# ============================================================
+# 7. ANN ARCHITECTURE
+# ============================================================
+
+class SupplyRiskANN(nn.Module):
+
+    def __init__(self, input_size):
+        super().__init__()
+
+        self.network = nn.Sequential(
+
+            nn.Linear(input_size, 128),
+            nn.ReLU(),
+            nn.Dropout(0.3),
+
+            nn.Linear(128, 64),
+            nn.ReLU(),
+            nn.Dropout(0.2),
+
+            nn.Linear(64, 32),
+            nn.ReLU(),
+
+            nn.Linear(32, 3)
+        )
+
+    def forward(self, x):
+        return self.network(x)
+
+
+# ============================================================
+# 8. EVALUATION FUNCTION
+# ============================================================
+
+os.makedirs(
+    "reports/module3/evaluation",
+    exist_ok=True
+)
+
+results = []
+
+
+def evaluate_model(model_name, predictions):
+
+    accuracy = accuracy_score(
+        y_test_encoded,
+        predictions
     )
 
-    print("\nModel comparison:")
-    print(results_df.to_string(index=False))
+    print("\n" + "=" * 60)
+    print(model_name)
+    print("=" * 60)
 
-    print("\nBest model:", best_name)
-    print("Best Macro F1:", round(best_score, 4))
+    print("\nAccuracy:", round(accuracy, 4))
 
-    # Save the best model and the exact feature order it expects.
-    joblib.dump({
-        "model": best_pipeline,
-        "features": features,
-        "classes": list(best_pipeline.classes_),
-        "model_name": best_name
-    }, FINAL_MODEL_PATH)
+    print("\nClassification Report:\n")
 
-    # Confusion matrix for the selected model.
-    display = ConfusionMatrixDisplay.from_predictions(
-        y_test,
-        best_predictions,
-        labels=best_pipeline.classes_,
+    print(
+        classification_report(
+            y_test_encoded,
+            predictions,
+            labels=np.arange(len(label_encoder.classes_)),
+            target_names=label_encoder.classes_,
+            zero_division=0
+        )
+    )
+
+    cm = confusion_matrix(
+        y_test_encoded,
+        predictions,
+        labels=np.arange(len(label_encoder.classes_))
+    )
+
+    print("\nConfusion Matrix:")
+    print(cm)
+
+    print("\nActual class counts:")
+    print(
+        pd.Series(y_test_encoded)
+        .value_counts()
+        .sort_index()
+    )
+
+    print("\nClass names:")
+    print(label_encoder.classes_)
+
+    # Plot confusion matrix
+    plt.figure(figsize=(7, 5))
+
+    sns.heatmap(
+        cm,
+        annot=True,
+        fmt="d",
         cmap="Blues",
-        xticks_rotation="vertical"
+        xticklabels=label_encoder.classes_,
+        yticklabels=label_encoder.classes_
     )
 
-    display.ax_.set_title(f"Confusion Matrix - {best_name}")
+    plt.xlabel("Predicted Risk")
+    plt.ylabel("Actual Risk")
+    plt.title(f"Module 3 - {model_name} Confusion Matrix")
+
     plt.tight_layout()
-    plt.savefig(REPORT_DIR / "best_model_confusion_matrix.png")
+
+    filename = (
+        model_name.lower()
+        .replace(" ", "_")
+        + "_confusion_matrix.png"
+    )
+
+    plt.savefig(
+        f"reports/module3/evaluation/{filename}"
+    )
+
     plt.close()
 
-    print("\nFinal model saved to:", FINAL_MODEL_PATH)
+    print("\nConfusion matrix saved:", filename)
+
+    results.append({
+        "Model": model_name,
+        "Accuracy": accuracy
+    })
 
 
-if __name__ == "__main__":
-    main()
+# ============================================================
+# 9. EVALUATE ANN
+# ============================================================
+
+print("\nLoading ANN model...")
+
+ann_model = SupplyRiskANN(
+    X_test_tensor.shape[1]
+)
+
+ann_model.load_state_dict(
+    torch.load(
+        "models/module3/supply_risk_ann.pth",
+        map_location="cpu",
+        weights_only=True
+    )
+)
+
+ann_model.eval()
+
+with torch.no_grad():
+
+    outputs = ann_model(X_test_tensor)
+
+    ann_predictions = torch.argmax(
+        outputs,
+        dim=1
+    ).numpy()
+
+evaluate_model(
+    "ANN",
+    ann_predictions
+)
+
+
+# ============================================================
+# 10. EVALUATE RANDOM FOREST
+# ============================================================
+
+print("\nLoading Random Forest model...")
+
+with open(
+    "models/module3/supply_risk_random_forest.pkl",
+    "rb"
+) as file:
+
+    rf_model = pickle.load(file)
+
+rf_predictions = rf_model.predict(
+    X_test_unscaled
+)
+
+evaluate_model(
+    "Random Forest",
+    rf_predictions
+)
+
+
+# ============================================================
+# 11. EVALUATE XGBOOST
+# ============================================================
+
+print("\nLoading XGBoost model...")
+
+with open(
+    "models/module3/supply_risk_xgboost.pkl",
+    "rb"
+) as file:
+
+    xgb_model = pickle.load(file)
+
+xgb_predictions = xgb_model.predict(
+    X_test_scaled
+)
+
+evaluate_model(
+    "XGBoost",
+    xgb_predictions
+)
+
+
+# ============================================================
+# 12. MODEL COMPARISON
+# ============================================================
+
+comparison_df = pd.DataFrame(results)
+
+comparison_df = comparison_df.sort_values(
+    by="Accuracy",
+    ascending=False
+)
+
+print("\n" + "=" * 60)
+print("FINAL MODEL COMPARISON")
+print("=" * 60)
+
+print(
+    comparison_df.to_string(
+        index=False,
+        formatters={
+            "Accuracy": "{:.4f}".format
+        }
+    )
+)
+
+comparison_df.to_csv(
+    "reports/module3/evaluation/model_comparison.csv",
+    index=False
+)
+
+print("\nModel comparison saved successfully!")
+
+print("\nAll model evaluations completed!")
