@@ -48,63 +48,7 @@ Developed a machine learning pipeline to forecast agricultural production using 
 
 **Model artifact:** `models/final_production_model.joblib`
 
-**Module 1 files:**
-
-```text
-src/
-├── __init__.py
-├── data_cleaning.py
-├── data_splitting.py
-├── data_understanding.py
-├── data_utils.py
-├── feature_engineering.py
-├── final_model_evaluation.py
-├── loss_functions.py
-├── model_training.py
-├── optimization_analysis.py
-├── predict_production.py
-├── prepare_data.py
-└── preprocessing.py
-```
-
-**Dataset and outputs:**
-
-```text
-data/
-├── raw/
-│   └── crop_production.csv
-└── processed/
-    ├── crop_production_cleaned.csv
-    ├── crop_production_features.csv
-    └── splits/
-        ├── train.csv
-        ├── validation.csv
-        └── test.csv
-
-models/
-└── final_production_model.joblib
-
-reports/
-├── best_initial_model.json
-├── best_model_yearly_performance.csv
-├── data_cleaning_report.txt
-├── data_splitting_report.txt
-├── data_understanding_report.txt
-├── feature_engineering_report.txt
-├── final_model_evaluation.csv
-├── hyperparameter_experiments.csv
-├── model_comparison.csv
-├── model_internals.json
-├── preprocessing_report.txt
-├── validation_error_analysis.csv
-├── validation_predictions.csv
-└── year_wise_production_statistics.csv
-```
-
 **Dataset coverage:** Historical agricultural production data from 1997–2015.
-
-**Prediction scope:** District-level agricultural production forecasting.
-
 
 ### Exploratory Data Analysis (EDA)
 
@@ -160,55 +104,6 @@ The pipeline consolidates market-level arrival records across nine commodities, 
 **Prediction inputs:** Commodity, State, District, Market, and Forecast Date.
 
 **Model artifact:** `models/module2/best_market_arrival_model.pkl`
-
-**Module 2 files:**
-
-```text
-src/
-├── download_market_arrivals.py
-├── validate_data.py
-├── clean_data.py
-├── exploratory_analysis.py
-├── feature_engineering2.py
-├── train_model.py
-├── evaluate_model.py
-└── predict_arrivals.py
-```
-
-**Dataset and outputs:**
-
-```text
-data/
-├── raw/
-│   └── market_arrivals.csv
-└── processed/
-    ├── market_arrivals_cleaned.csv
-    ├── market_arrivals_series.csv
-    └── market_arrivals_features.csv
-
-models/
-└── module2/
-    ├── best_market_arrival_model.pkl
-    └── best_model_info.json
-
-reports/
-└── module2/
-    ├── eda/
-    │   ├── commodity_arrivals.csv
-    │   ├── commodity_arrivals.png
-    │   ├── monthly_arrivals.csv
-    │   ├── monthly_arrivals.png
-    │   ├── statistical_summary.csv
-    │   ├── top_states.csv
-    │   └── top_states.png
-    ├── actual_vs_predicted.png
-    ├── final_evaluation.json
-    ├── missing_values.csv
-    ├── model_comparison.csv
-    ├── predicted_market_arrivals.csv
-    ├── residual_distribution.png
-    └── test_metrics.json
-```
 
 **Dataset coverage:** Historical Agmarknet market arrival data from 2008–2017 (2017 data available through June).
 
@@ -269,73 +164,12 @@ Developed an end-to-end machine learning pipeline to classify agricultural suppl
 - Historical crop, state, district, and season information
 - Future production change for generating the supply risk target
 
-**Risk classification methodology:**
-
-Supply risk categories are generated using changes in next-year agricultural production. The production change is calculated using the difference in log-transformed production values. Quantile-based thresholds derived from the training period are used to classify observations into Low, Medium, and High Risk categories.
-
 **Prediction inputs:**
 State, District, Crop, Season, Crop Year, Area, Production, Yield, Previous Year Yield, Previous Three Observations Production Average, Previous Year Production, Production Growth, and Yield Growth.
 
 **Prediction output:** One of three supply risk categories: Low, Medium, or High.
 
 **Final selected model artifact:** `models/module3/supply_risk_random_forest.pkl`
-
-**Module 3 files:**
-
-```text
-src/
-└── module3/
-    ├── data_preparation.py
-    ├── feature_engineering.py
-    ├── eda3.py
-    ├── model_training.py
-    ├── model_evaluation.py
-    ├── supply_risk_predict.py
-    └── single_risk_predict.py
-```
-
-**Dataset and outputs:**
-
-```text
-data/
-└── processed/
-    ├── supply_risk.csv
-    ├── supply_risk_features.csv
-    └── supply_risk_thresholds.csv
-
-models/
-└── module3/
-    ├── supply_risk_ann.pth
-    ├── supply_risk_random_forest.pkl
-    ├── supply_risk_xgboost.pkl
-    ├── label_encoder.pkl
-    ├── scaler.pkl
-    ├── feature_columns.pkl
-    ├── numeric_columns.pkl
-    ├── categorical_columns.pkl
-    ├── numeric_medians.pkl
-    └── ann_preprocessor.pkl
-
-reports/
-└── module3/
-    ├── eda/
-    │   ├── correlation_heatmap.png
-    │   ├── production_distribution.png
-    │   ├── production_vs_yield.png
-    │   ├── production_yearly_trend.png
-    │   ├── season_yield_comparison.png
-    │   ├── top_crops_production.png
-    │   └── yield_distribution.png
-    └── evaluation/
-        ├── ann_confusion_matrix.csv
-        ├── ann_confusion_matrix.png
-        ├── ann_metrics.csv
-        ├── ann_test_predictions.csv
-        ├── confusion_matrix.png
-        ├── model_comparison.csv
-        ├── random_forest_confusion_matrix.png
-        └── xgboost_confusion_matrix.png
-```
 
 ### Exploratory Data Analysis (EDA)
 
@@ -389,6 +223,7 @@ A budget-constrained inventory optimization system that calculates procurement r
 - **Programming:** Python, SQL
 - **Data Processing:** Pandas, NumPy
 - **Machine Learning:** Scikit-learn, XGBoost, LightGBM, CatBoost
+- **Deep Learning:** ANN
 - **Visualization:** Matplotlib, Seaborn
 - **Model Persistence:** Joblib
 - **Version Control:** Git, GitHub
@@ -401,7 +236,7 @@ A budget-constrained inventory optimization system that calculates procurement r
 - [x] Module 1: Agricultural production forecasting
 - [x] Module 2: Market arrival forecasting
 - [x] Module 3: Supply risk prediction
-- [ ] Module 4: Inventory optimization
+- [x] Module 4: Inventory optimization
 - [ ] Unified pipeline integration
 - [ ] MLflow experiment tracking
 - [ ] FastAPI model serving
@@ -413,7 +248,7 @@ A budget-constrained inventory optimization system that calculates procurement r
 
 ## 📌 Project Status
 
-Modules 1, 2 & 3 Completed | Overall Project In Development
+Overall Project In Development
 
 ## 👨‍💻 Author
 
