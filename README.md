@@ -18,14 +18,16 @@ AgriSupply Intelligence aims to develop an ML-powered decision-support system to
 - Recommend inventory levels and reorder quantities.
 - Develop modular and reproducible ML pipelines.
 
-## 🧠 Machine Learning Modules
+
+## 🧠 Machine Learning and Optimization Modules
 
 | Module | Component | Approach | Status |
 |---|---|---|---|
 | 1 | Agricultural Production Forecasting | Regression | ✅ Completed |
 | 2 | Food-Grain Market Arrival Forecasting | Regression / Time Series | ✅ Completed |
-| 3 | Agricultural Supply Risk Prediction | Classification | 📅 Planned |
-| 4 | Inventory Optimization | Optimization | 📅 Planned |
+| 3 | Agricultural Supply Risk Prediction | Classification | ✅ Completed |
+| 4 | Inventory Optimization | Mathematical Optimization | ✅ Completed |
+
 
 ## ✅ Module 1: Agricultural Production Forecasting
 
@@ -98,6 +100,11 @@ reports/
 ├── validation_predictions.csv
 └── year_wise_production_statistics.csv
 ```
+
+**Dataset coverage:** Historical agricultural production data from 1997–2015.
+
+**Prediction scope:** District-level agricultural production forecasting.
+
 
 ### Exploratory Data Analysis (EDA)
 
@@ -202,6 +209,10 @@ reports/
     ├── residual_distribution.png
     └── test_metrics.json
 ```
+
+**Dataset coverage:** Historical Agmarknet market arrival data from 2008–2017 (2017 data available through June).
+
+**Prediction scope:** Market-level food-grain arrival forecasting across nine commodities.
 
 ### Exploratory Data Analysis (EDA)
 
@@ -357,7 +368,21 @@ Random Forest achieved the highest test accuracy of 48.68% among the evaluated m
 
 ## 📅 Module 4: Inventory Optimization
 
-Developing inventory recommendations, safety stock calculations, and reorder quantity optimization.
+A budget-constrained inventory optimization system that calculates procurement requirements and recommends purchase quantities based on current inventory, incoming supply, expected demand, purchase cost, and available budget.
+
+**Key calculations:**
+- Inventory Position
+- Required Order Quantity
+- Affordable Quantity
+- Recommended Order Quantity
+- Procurement Cost
+- Projected Inventory
+- Optimization Status
+
+**Approach:** Rule-based mathematical calculations and budget-constrained optimization.
+
+**Dataset:** Not required. The system uses user-provided inputs.
+
 
 ## 🛠️ Technology Stack
 
