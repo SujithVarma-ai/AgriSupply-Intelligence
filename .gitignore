@@ -13,8 +13,8 @@ __pycache__/
 .vscode/
 .ipynb_checkpoints/
 
-models/initial_*.joblib
-models/best_initial_model.joblib
+# Intermediate Module 1 models
+models/module1/initial_*.joblib
 
 # Unnecessary old reports
 reports/model_internals.json
@@ -23,9 +23,13 @@ reports/best_model_yearly_performance.csv
 
 # Module 2 datasets
 data/raw/market_arrivals.csv
+data/processed/market_arrivals_labeled.csv
 data/processed/market_arrivals_cleaned.csv
 data/processed/market_arrivals_features.csv
 data/processed/market_arrivals_series.csv
 
 # Large prediction output
 reports/module2/test_predictions.csv
+
+# CatBoost training logs
+catboost_info/

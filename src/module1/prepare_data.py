@@ -1,12 +1,12 @@
 import pandas as pd
 
-from src.data_utils import (
+from src.module1.data_utils import (
     CLEANED_DATA_PATH,
     REPORTS_DIR,
     create_output_directories
 )
 
-from src.preprocessing import (
+from src.module1.preprocessing import (
     NUMERICAL_FEATURES,
     CATEGORICAL_FEATURES,
     build_preprocessor

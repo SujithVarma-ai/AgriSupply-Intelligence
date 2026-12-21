@@ -25,10 +25,14 @@ from catboost import CatBoostRegressor
 # 1. PATHS
 # --------------------------------------------------
 
-INPUT_FILE = Path("data/processed/market_arrivals_features.csv")
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 
-MODEL_DIR = Path("models/module2")
-REPORT_DIR = Path("reports/module2")
+INPUT_FILE = (
+    PROJECT_ROOT / "data" / "processed" / "market_arrivals_features.csv"
+)
+
+MODEL_DIR = PROJECT_ROOT / "models" / "module2"
+REPORT_DIR = PROJECT_ROOT / "reports" / "module2"
 
 MODEL_DIR.mkdir(parents=True, exist_ok=True)
 REPORT_DIR.mkdir(parents=True, exist_ok=True)

@@ -1,7 +1,7 @@
 import json
 import pandas as pd
 
-from src.data_utils import (
+from src.module1.data_utils import (
     PROCESSED_DIR,
     REPORTS_DIR,
     create_output_directories

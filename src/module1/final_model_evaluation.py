@@ -10,18 +10,18 @@ from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import OneHotEncoder
 from sklearn.tree import DecisionTreeRegressor
 
-from src.loss_functions import calculate_metrics
+from src.module1.loss_functions import calculate_metrics
 
 
 # --------------------------------------------------
 # 1. PROJECT PATHS
 # --------------------------------------------------
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 
 SPLIT_DIR = PROJECT_ROOT / "data" / "processed" / "splits"
-MODEL_DIR = PROJECT_ROOT / "models"
-REPORT_DIR = PROJECT_ROOT / "reports"
+MODEL_DIR = PROJECT_ROOT / "models" / "module1"
+REPORT_DIR = PROJECT_ROOT / "reports" / "module1"
 
 MODEL_DIR.mkdir(parents=True, exist_ok=True)
 REPORT_DIR.mkdir(parents=True, exist_ok=True)

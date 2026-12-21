@@ -27,12 +27,12 @@ from catboost import CatBoostRegressor
 # 1. PATHS AND CONFIGURATION
 # --------------------------------------------------
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent.parent
 
 TRAIN_PATH = ROOT / "data/processed/splits/train.csv"
 VALIDATION_PATH = ROOT / "data/processed/splits/validation.csv"
 
-REPORT_DIR = ROOT / "reports"
+REPORT_DIR = ROOT / "reports" / "module1"
 REPORT_DIR.mkdir(parents=True, exist_ok=True)
 
 NUMERICAL_FEATURES = [

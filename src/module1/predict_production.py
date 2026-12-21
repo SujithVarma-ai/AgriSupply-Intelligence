@@ -10,9 +10,9 @@ from pathlib import Path
 # 1. PROJECT PATHS
 # --------------------------------------------------
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 
-MODEL_PATH = PROJECT_ROOT / "models" / "final_production_model.joblib"
+MODEL_PATH = PROJECT_ROOT / "models" / "module1" / "final_production_model.joblib"
 
 DATA_PATH = (
     PROJECT_ROOT

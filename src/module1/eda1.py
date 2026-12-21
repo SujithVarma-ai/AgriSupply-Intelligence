@@ -1,4 +1,3 @@
-
 from pathlib import Path
 
 import pandas as pd
@@ -10,8 +9,9 @@ import matplotlib.pyplot as plt
 # 1. PATH CONFIGURATION
 # ============================================================
 
-INPUT_FILE = Path("data/processed/crop_production_features.csv")
-REPORT_DIR = Path("reports/module1/eda")
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+INPUT_FILE = PROJECT_ROOT / "data" / "processed" / "crop_production_features.csv"
+REPORT_DIR = PROJECT_ROOT / "reports" / "module1" / "eda"
 
 REPORT_DIR.mkdir(parents=True, exist_ok=True)
 

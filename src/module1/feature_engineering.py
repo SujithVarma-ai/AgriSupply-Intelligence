@@ -1,7 +1,7 @@
 import pandas as pd
 import numpy as np
 
-from src.data_utils import (
+from src.module1.data_utils import (
     CLEANED_DATA_PATH,
     PROCESSED_DIR,
     REPORTS_DIR,

@@ -33,11 +33,11 @@ warnings.filterwarnings("ignore", category=UserWarning)
 # 1. PROJECT CONFIGURATION
 # ============================================================
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent.parent
 
 SPLIT_DIR = ROOT / "data" / "processed" / "splits"
-MODEL_DIR = ROOT / "models"
-REPORT_DIR = ROOT / "reports"
+MODEL_DIR = ROOT / "models" / "module1"
+REPORT_DIR = ROOT / "reports" / "module1"
 
 TRAIN_PATH = SPLIT_DIR / "train.csv"
 VALIDATION_PATH = SPLIT_DIR / "validation.csv"

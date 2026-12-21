@@ -2,7 +2,7 @@ import pandas as pd
 from contextlib import redirect_stdout
 from io import StringIO
 
-from src.data_utils import (
+from src.module1.data_utils import (
     RAW_DATA_PATH,
     REPORTS_DIR,
     standardize_columns,
