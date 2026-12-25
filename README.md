@@ -248,7 +248,7 @@ A budget-constrained inventory optimization system that calculates procurement r
 
 ## 📌 Project Status
 
-Overall Project In Development
+Modules 1–4 Implemented | Overall Project In Development
 
 ## 👨‍💻 Author
 

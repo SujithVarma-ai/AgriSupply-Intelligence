@@ -117,7 +117,7 @@ preprocessor = ColumnTransformer([
 
 final_model = DecisionTreeRegressor(
     criterion="squared_error",
-    max_depth=20,
+    max_depth=15,
     min_samples_split=10,
     min_samples_leaf=5,
     random_state=42
@@ -182,7 +182,7 @@ print("\nFinal model saved:", model_path)
 
 evaluation_df = pd.DataFrame([{
     "Model": "Decision Tree Regressor",
-    "max_depth": 20,
+    "max_depth": 15,
     "min_samples_split": 10,
     "min_samples_leaf": 5,
     **metrics
