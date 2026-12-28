@@ -1,0 +1,2 @@
+Model,Total_Records,Correct_Predictions,Incorrect_Predictions,Accuracy,Error_Rate
+Random Forest,17624,8579,9045,0.48677939173853835,0.5132206082614617

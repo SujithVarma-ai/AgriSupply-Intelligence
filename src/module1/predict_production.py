@@ -12,7 +12,12 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 
-MODEL_PATH = PROJECT_ROOT / "models" / "module1" / "final_production_model.joblib"
+MODEL_PATH = (
+    PROJECT_ROOT
+    / "models"
+    / "module1"
+    / "final_production_model.joblib"
+)
 
 DATA_PATH = (
     PROJECT_ROOT
@@ -36,10 +41,18 @@ print("Model and historical data loaded.")
 
 
 # --------------------------------------------------
-# 3. GET USER INPUT
+# 3. HELPER FUNCTION
 # --------------------------------------------------
 
-print("\n========== CROP PRODUCTION PREDICTION ==========")
+def normalize(value):
+    return str(value).strip().casefold()
+
+
+# --------------------------------------------------
+# 4. GET USER INPUT
+# --------------------------------------------------
+
+print("\n========== FUTURE CROP PRODUCTION PREDICTION ==========")
 
 state = input("Enter state: ").strip()
 district = input("Enter district: ").strip()
@@ -50,22 +63,27 @@ future_year = int(input("Enter prediction year: "))
 
 area = float(input("Enter cultivated area (hectares): "))
 
+
+# --------------------------------------------------
+# 5. VALIDATE INPUT
+# --------------------------------------------------
+
 if future_year <= 2015:
     raise ValueError(
-        "Enter a year after 2015 for a future prediction."
+        "Future prediction year must be after 2015. "
+        "Use final_model_evaluation.py for historical "
+        "unseen-data evaluation (2012-2015)."
     )
 
 if area <= 0:
-    raise ValueError("Cultivated area must be greater than zero.")
+    raise ValueError(
+        "Cultivated area must be greater than zero."
+    )
 
 
 # --------------------------------------------------
-# 4. FIND MATCHING HISTORICAL RECORDS
+# 6. FIND MATCHING HISTORICAL RECORDS
 # --------------------------------------------------
-
-def normalize(value):
-    return str(value).strip().casefold()
-
 
 history = historical_df[
     (historical_df["state"].apply(normalize) == normalize(state))
@@ -89,16 +107,13 @@ if history.empty:
 
 
 # --------------------------------------------------
-# 5. CALCULATE HISTORICAL FEATURES
+# 7. CALCULATE HISTORICAL FEATURES
 # --------------------------------------------------
 
-# Get the latest three historical observations
 recent_history = history.tail(3)
 
-# Production values
 production_values = recent_history["production"].tolist()
 
-# Yield values
 if "crop_yield" in recent_history.columns:
     yield_values = recent_history["crop_yield"].tolist()
 else:
@@ -107,41 +122,42 @@ else:
     ).tolist()
 
 
-# Latest production
+# Previous production
 production_lag_1 = production_values[-1]
 
-# Second latest production
 production_lag_2 = (
     production_values[-2]
     if len(production_values) >= 2
     else np.nan
 )
 
-# Average production from previous three observations
+
+# Previous three observations' average production
 production_rolling_mean = (
     np.mean(production_values)
     if len(production_values) == 3
     else np.nan
 )
 
-# Latest yield
+
+# Previous yield
 yield_lag_1 = yield_values[-1]
 
-# Average yield from previous three observations
 yield_rolling_mean = (
     np.mean(yield_values)
     if len(yield_values) == 3
     else np.nan
 )
 
-# Year gap between latest observation and prediction year
+
+# Year gap
 latest_year = int(recent_history.iloc[-1]["crop_year"])
 
 year_gap = future_year - latest_year
 
 
 # --------------------------------------------------
-# 6. PREPARE MODEL INPUT
+# 8. PREPARE MODEL INPUT
 # --------------------------------------------------
 
 prediction_input = pd.DataFrame([{
@@ -165,17 +181,17 @@ prediction_input = pd.DataFrame([{
 
 
 # --------------------------------------------------
-# 7. PREDICT PRODUCTION
+# 9. PREDICT FUTURE PRODUCTION
 # --------------------------------------------------
 
 predicted_production = model.predict(prediction_input)[0]
 
 
 # --------------------------------------------------
-# 8. DISPLAY RESULT
+# 10. DISPLAY RESULT
 # --------------------------------------------------
 
-print("\n========== PREDICTION RESULT ==========")
+print("\n========== FUTURE PREDICTION RESULT ==========")
 
 print(f"State: {state}")
 print(f"District: {district}")
@@ -184,11 +200,11 @@ print(f"Season: {season}")
 print(f"Prediction Year: {future_year}")
 print(f"Cultivated Area: {area:,.2f} hectares")
 
-print("---------------------------------------")
+print("-----------------------------------------------")
 
 print(
     f"Predicted Production: "
     f"{predicted_production:,.2f} tonnes"
 )
 
-print("=======================================")
+print("===============================================")

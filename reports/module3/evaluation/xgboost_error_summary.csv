@@ -1,0 +1,2 @@
+Model,Total_Records,Correct_Predictions,Incorrect_Predictions,Accuracy,Error_Rate
+XGBoost,17624,8452,9172,0.47957330912392193,0.5204266908760781

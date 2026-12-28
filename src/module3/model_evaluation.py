@@ -1,4 +1,3 @@
-
 import pandas as pd
 import numpy as np
 import torch
@@ -26,7 +25,7 @@ print("Dataset shape:", df.shape)
 
 
 # ============================================================
-# 2. LOAD SAVED PREPROCESSING OBJECTS
+# 2. LOAD PREPROCESSING OBJECTS
 # ============================================================
 
 label_encoder = joblib.load("models/module3/label_encoder.pkl")
@@ -64,15 +63,14 @@ test_years = years[val_end:]
 train_mask = df["crop_year"].isin(train_years)
 test_mask = df["crop_year"].isin(test_years)
 
-X_train = df.loc[train_mask].drop(
-    columns=["supply_risk"]
-).copy()
-
 X_test = df.loc[test_mask].drop(
     columns=["supply_risk"]
 ).copy()
 
 y_test = df.loc[test_mask, "supply_risk"]
+
+# Preserve original test records for prediction reports
+test_details = X_test.copy().reset_index(drop=True)
 
 print("\nTraining years:", min(train_years), "to", max(train_years))
 print("Testing years:", min(test_years), "to", max(test_years))
@@ -110,16 +108,12 @@ X_test = X_test.reindex(
 # 6. PREPARE MODEL INPUTS
 # ============================================================
 
-# Unscaled features for Random Forest
 X_test_unscaled = X_test.to_numpy(dtype=np.float32)
 
-# Scaled features for ANN and XGBoost
 X_test_scaled = scaler.transform(X_test)
 
-# Encode target labels
 y_test_encoded = label_encoder.transform(y_test)
 
-# Convert to PyTorch tensor for ANN
 X_test_tensor = torch.tensor(
     X_test_scaled,
     dtype=torch.float32
@@ -156,7 +150,7 @@ class SupplyRiskANN(nn.Module):
 
 
 # ============================================================
-# 8. EVALUATION FUNCTION
+# 8. EVALUATION AND PREDICTION SAVING
 # ============================================================
 
 os.makedirs(
@@ -201,17 +195,7 @@ def evaluate_model(model_name, predictions):
     print("\nConfusion Matrix:")
     print(cm)
 
-    print("\nActual class counts:")
-    print(
-        pd.Series(y_test_encoded)
-        .value_counts()
-        .sort_index()
-    )
-
-    print("\nClass names:")
-    print(label_encoder.classes_)
-
-    # Plot confusion matrix
+    # Save confusion matrix image
     plt.figure(figsize=(7, 5))
 
     sns.heatmap(
@@ -241,7 +225,39 @@ def evaluate_model(model_name, predictions):
 
     plt.close()
 
-    print("\nConfusion matrix saved:", filename)
+    # --------------------------------------------------------
+    # SAVE ACTUAL AND PREDICTED CLASSES
+    # --------------------------------------------------------
+
+    actual_labels = label_encoder.inverse_transform(
+        y_test_encoded
+    )
+
+    predicted_labels = label_encoder.inverse_transform(
+        np.asarray(predictions, dtype=int)
+    )
+
+    prediction_df = test_details.copy()
+
+    prediction_df["Actual_Risk"] = actual_labels
+    prediction_df["Predicted_Risk"] = predicted_labels
+
+    prediction_df["Is_Correct"] = (
+        prediction_df["Actual_Risk"]
+        == prediction_df["Predicted_Risk"]
+    )
+
+    prediction_filename = (
+        model_name.lower().replace(" ", "_")
+        + "_test_predictions.csv"
+    )
+
+    prediction_df.to_csv(
+        f"reports/module3/evaluation/{prediction_filename}",
+        index=False
+    )
+
+    print("\nPrediction report saved:", prediction_filename)
 
     results.append({
         "Model": model_name,
@@ -360,5 +376,4 @@ comparison_df.to_csv(
 )
 
 print("\nModel comparison saved successfully!")
-
 print("\nAll model evaluations completed!")

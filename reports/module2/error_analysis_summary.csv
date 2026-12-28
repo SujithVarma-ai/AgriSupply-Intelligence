@@ -1,0 +1,2 @@
+Total_Records,MAE,MSE,RMSE,Mean_Residual,Median_Absolute_Error,Maximum_Absolute_Error,Underprediction_Count,Overprediction_Count,Exact_Prediction_Count,Average_Underprediction_Error,Average_Overprediction_Error
+671269,67.75669928824361,1265952.9695778214,1125.1457548148246,-9.279949083507878,13.918585396719408,496941.07899099315,149246,522023,0,131.50647130637586,49.530685348976235
