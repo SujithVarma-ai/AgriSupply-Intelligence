@@ -52,17 +52,9 @@ Developed a machine learning pipeline to forecast agricultural production using 
 
 ### Exploratory Data Analysis (EDA)
 
-Performed exploratory data analysis on the feature-engineered agricultural production dataset to understand production patterns, seasonal variations, numerical distributions, and relationships between features.
+Performed EDA to understand agricultural production patterns, seasonal trends, feature distributions, outliers, and correlations using various visualizations.
 
-**Visualisations and Analysis:**
-
-1. **Crop-wise Production Analysis (Bar Chart):** Identified the top 15 crops based on total agricultural production.
-2. **Year-wise Production Trends (Line Chart):** Analysed changes in agricultural production across different years.
-3. **Season-wise Production Analysis (Bar Chart):** Compared agricultural production across different cropping seasons.
-4. **Production Distribution (Histogram with KDE):** Examined the distribution and frequency of agricultural production values.
-5. **Production Outlier Analysis (Box Plot):** Identified potential extreme values in agricultural production.
-6. **Cultivated Area Distribution (Histogram with KDE):** Analysed the distribution of cultivated agricultural area.
-7. **Feature Correlation Analysis (Heatmap):** Examined correlations among numerical features, including production, area, crop yield, lag features, and rolling averages.
+**Visualizations:** Bar charts, line charts, histograms, box plots, and heatmaps.
 
 **Libraries Used:** Pandas, Matplotlib, and Seaborn.
 
@@ -111,20 +103,9 @@ The pipeline consolidates market-level arrival records across nine commodities, 
 
 ### Exploratory Data Analysis (EDA)
 
-Performed exploratory data analysis on the cleaned food-grain market arrivals dataset to understand commodity-wise arrival patterns, geographical variations, temporal trends, numerical distributions, and relationships between features.
+Performed EDA to understand commodity-wise arrivals, monthly and yearly trends, state-wise variations, arrival distributions, outliers, and feature correlations using various visualizations.
 
-**Visualisations and Analysis:**
-
-1. **Commodity-wise Arrival Analysis (Bar Chart):** Identified the top 15 commodities based on total market arrivals.
-2. **Monthly Arrival Trends (Line Chart):** Analysed monthly patterns and variations in market arrivals.
-3. **State-wise Arrival Analysis (Bar Chart):** Identified the top 15 states based on total market arrivals.
-4. **Market Arrival Distribution (Histogram with KDE):** Examined the distribution and frequency of market arrival quantities.
-5. **Market Arrival Outlier Analysis (Box Plot):** Identified potential extreme values in market arrival observations.
-6. **Commodity-wise Arrival Distribution (Box Plot):** Compared arrival distributions across the top 10 commodities.
-7. **Arrival Trends Over Time (Scatter Plot):** Investigated variations in market arrivals across reported dates.
-8. **Year-wise Arrival Trends (Line Chart):** Analysed changes in total market arrivals across different years.
-9. **Commodity Contribution Analysis (Pie Chart):** Examined the contribution of individual commodities to total market arrivals.
-10. **Feature Correlation Analysis (Heatmap):** Examined correlations among available numerical features.
+**Visualizations:** Bar charts, line charts, histograms, box plots, scatter plots, pie charts, and heatmaps.
 
 **Libraries Used:** Pandas, Matplotlib, and Seaborn.
 
@@ -173,19 +154,11 @@ State, District, Crop, Season, Crop Year, Area, Production, Yield, Previous Year
 
 ### Exploratory Data Analysis (EDA)
 
-Performed exploratory data analysis on the agricultural production dataset to understand crop production patterns, yield distributions, seasonal variations, geographical differences, and relationships between numerical features.
+Performed EDA to understand production and yield patterns, seasonal variations, yearly trends, top-performing crops, and relationships between numerical features.
 
-**Visualisations and Analysis:**
+**Visualizations:** Histograms, scatter plots, line charts, bar charts, and heatmaps.
 
-1. **Production Distribution (Histogram):** Examined the distribution of agricultural production quantities.
-2. **Yield Distribution (Histogram):** Analysed the distribution and variations in crop yield.
-3. **Production vs Yield (Scatter Plot):** Investigated the relationship between agricultural production and yield.
-4. **Year-wise Production Trends (Line Chart):** Analysed changes in agricultural production over different years.
-5. **Season-wise Yield Comparison:** Compared crop yield patterns across different agricultural seasons.
-6. **Top Crops by Production (Bar Chart):** Identified crops with the highest recorded production.
-7. **Feature Correlation Analysis (Heatmap):** Examined correlations among numerical agricultural features.
-
-**Libraries Used:** Pandas, NumPy, Matplotlib, Seaborn, and Scikit-learn.
+**Libraries:** Pandas, Matplotlib, Seaborn.
 
 ### Model Evaluation
 
@@ -237,14 +210,12 @@ A budget-constrained inventory optimization system that calculates procurement r
 - [x] Module 2: Market arrival forecasting
 - [x] Module 3: Supply risk prediction
 - [x] Module 4: Inventory optimization
-- [ ] Unified pipeline integration
-- [ ] MLflow experiment tracking
-- [ ] FastAPI model serving
+- [x] Streamlit dashboard development
+- [x] Unit testing
+- [ ] Integration testing
 - [ ] Docker containerization
-- [ ] AWS deployment
-- [ ] GitHub Actions automation
-- [ ] Monitoring and automated retraining
-- [ ] Streamlit dashboard
+- [ ] GitHub Actions CI/CD
+- [ ] Cloud deployment (Streamlit Community Cloud / Railway)
 
 ## 📌 Project Status
 
