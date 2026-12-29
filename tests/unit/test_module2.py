@@ -1,4 +1,3 @@
-
 import pytest
 
 from src.module2.predict_arrivals import (
