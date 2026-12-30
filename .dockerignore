@@ -1,0 +1,15 @@
+.venv/
+.git/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+
+.ipynb_checkpoints/
+notebooks/
+
+catboost_info/
+
+.env
+.env.*
+
+.streamlit/secrets.toml
