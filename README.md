@@ -1,39 +1,47 @@
 # 🌾 AgriSupply Intelligence
 
-### India-Wide Agricultural Production Forecasting, Market Arrival Forecasting, Supply Risk Prediction & Inventory Optimization
+### An End-to-End Machine Learning Platform for Agricultural Forecasting, Supply Risk Assessment & Inventory Optimization
 
-An end-to-end Machine Learning Engineering project designed to address agricultural supply-chain challenges in India through predictive analytics, forecasting, risk assessment, and inventory optimization.
+AgriSupply Intelligence is an end-to-end Machine Learning Engineering project designed to address agricultural supply-chain challenges in India through predictive analytics, forecasting, risk classification and inventory optimization.
+
+The platform integrates four independent modules into an interactive Streamlit application, combining historical agricultural data, machine learning models and mathematical optimization techniques to support data-driven agricultural supply-chain decisions.
+
+---
 
 ## 🎯 Problem Statement
 
-Agricultural supply chains face challenges such as unpredictable crop production, seasonal fluctuations, regional supply imbalances, changing market arrivals, and inefficient inventory management.
+Agricultural supply chains face challenges such as unpredictable crop production, seasonal fluctuations, regional supply imbalances, changing market arrivals and inefficient inventory management.
 
-AgriSupply Intelligence aims to develop an ML-powered decision-support system to forecast agricultural production and market arrivals, identify potential supply risks, and support inventory decisions.
+AgriSupply Intelligence aims to address these challenges by developing an ML-powered decision-support system capable of forecasting agricultural production and market arrivals, identifying potential supply risks and recommending inventory procurement quantities.
 
 ## 🎯 Project Objectives
 
-- Forecast agricultural production.
-- Forecast food-grain market arrivals.
-- Identify potential regional supply risks.
-- Recommend inventory levels and reorder quantities.
-- Develop modular and reproducible ML pipelines.
+- Forecast agricultural production using historical agricultural statistics.
+- Estimate food-grain market arrivals across different commodities and markets.
+- Classify potential agricultural supply risks.
+- Optimize inventory procurement under budget constraints.
+- Develop modular, reproducible and testable ML pipelines.
+- Package and distribute the application using Docker.
 
+---
 
-## 🧠 Machine Learning and Optimization Modules
+## 🧠 Core Machine Learning & Optimization Modules
 
 | Module | Component | Approach | Status |
 |---|---|---|---|
-| 1 | Agricultural Production Forecasting | Regression | ✅ Completed |
-| 2 | Food-Grain Market Arrival Forecasting | Regression / Time Series | ✅ Completed |
-| 3 | Agricultural Supply Risk Prediction | Classification | ✅ Completed |
-| 4 | Inventory Optimization | Mathematical Optimization | ✅ Completed |
+| 1 | Agricultural Production Forecasting | Regression | Completed |
+| 2 | Food-Grain Market Arrival Forecasting | Regression / Time-Series Features | Completed |
+| 3 | Agricultural Supply Risk Classification | Classification | Completed |
+| 4 | Inventory Optimization | Mathematical Optimization | Completed |
 
+---
 
-## ✅ Module 1: Agricultural Production Forecasting
+## 1. Agricultural Production Forecasting
 
 Developed a machine learning pipeline to forecast agricultural production using historical district-level agricultural statistics.
 
-**Models evaluated:**
+### Models Evaluated
+
 - Dummy Regressor
 - Linear Regression
 - Decision Tree Regressor
@@ -42,31 +50,38 @@ Developed a machine learning pipeline to forecast agricultural production using 
 - LightGBM
 - CatBoost
 
-**Final selected model:** Decision Tree Regressor
+Selected Model :- **Decision Tree Regressor**
 
-**Evaluation metrics:** MAE, MSE, RMSE, R², Huber Loss.
+Model Artifact :- **models/final_production_model.joblib**
 
-**Model artifact:** `models/final_production_model.joblib`
+Evaluation Metrics :- MAE,MSE,RMSE,R² Score,Huber Loss
 
-**Dataset coverage:** Historical agricultural production data from 1997–2015.
+### Dataset Information
 
-### Exploratory Data Analysis (EDA)
+- Historical agricultural production data.
+- Dataset coverage: 1997–2015.
+- District-level agricultural statistics.
 
-Performed EDA to understand agricultural production patterns, seasonal trends, feature distributions, outliers, and correlations using various visualizations.
+### Exploratory Data Analysis
 
-**Visualizations:** Bar charts, line charts, histograms, box plots, and heatmaps.
+Performed exploratory analysis to understand agricultural production patterns, seasonal trends, feature distributions, outliers and correlations.
 
-**Libraries Used:** Pandas, Matplotlib, and Seaborn.
+**Visualizations:** Bar charts, line charts, histograms, box plots and heatmaps.
 
-*Note: The historical dataset currently ends in 2015. Predictions for later years are experimental estimates, not validated future forecasts.*
+**Libraries:** Pandas, Matplotlib and Seaborn.
 
-## ✅ Module 2: Food-Grain Market Arrival Forecasting
+*Limitation: The historical dataset currently ends in 2015. Predictions for later years are experimental estimates and are not validated against actual future observations.*
 
-Developed an end-to-end machine learning pipeline to forecast food-grain market arrivals using historical agricultural market data from Agmarknet.
+---
 
-The pipeline consolidates market-level arrival records across nine commodities, performs data validation and cleaning, aggregates arrivals by market and date, engineers time-based and lag features, and trains regression models.
+## 2. Food-Grain Market Arrival Forecasting
 
-**Commodities covered:**
+Developed an end-to-end machine learning pipeline to forecast food-grain market arrivals using historical agricultural market data obtained from Agmarknet.
+
+The pipeline consolidates market-level arrival records, performs data validation and cleaning, aggregates arrivals by market and date, engineers temporal and historical features, and trains regression models.
+
+### Commodities Covered
+
 - Arhar (Tur-Red Gram)
 - Black Gram (Urd Beans)
 - Cowpea (Lobia-Karamani)
@@ -77,59 +92,61 @@ The pipeline consolidates market-level arrival records across nine commodities, 
 - Soyabean
 - Wheat
 
-**Models evaluated:**
+### Models Evaluated
+
 - Dummy Regressor
 - Decision Tree Regressor
 - XGBoost Regressor
 - CatBoost Regressor
 
-**Final selected model:** CatBoost Regressor
+Selected Model :- **CatBoost Regressor**
 
-**Evaluation metrics:** MAE, RMSE, R².
+Model Artifact :- **models/module2/best_market_arrival_model.pkl**
 
-**Feature engineering:**
-- Date-based features (Year, Month, Day, Day of Week, Day of Year)
-- Historical arrival lags (Lag 1, Lag 2, Lag 3)
-- Rolling mean of previous three observations
-- Market-level time-series aggregation
+Evaluation Metrics :- MAE,RMSE,R² Score
 
-**Prediction inputs:** Commodity, State, District, Market, and Forecast Date.
+### Feature Engineering
 
-**Model artifact:** `models/module2/best_market_arrival_model.pkl`
+- Date-based features: Year, Month, Day, Day of Week and Day of Year.
+- Historical arrival lags: Lag 1, Lag 2 and Lag 3.
+- Rolling mean of previous three observations.
+- Market-level time-series aggregation.
 
-**Dataset coverage:** Historical Agmarknet market arrival data from 2008–2017 (2017 data available through June).
+### Dataset Information
 
-**Prediction scope:** Market-level food-grain arrival forecasting across nine commodities.
+- Source: Agmarknet historical market arrival data.
+- Dataset coverage: 2008–2017.
+- 2017 data available through June.
 
-### Exploratory Data Analysis (EDA)
+### Exploratory Data Analysis
 
-Performed EDA to understand commodity-wise arrivals, monthly and yearly trends, state-wise variations, arrival distributions, outliers, and feature correlations using various visualizations.
+Investigated commodity-wise arrivals, monthly and yearly trends, state-wise variations, arrival distributions, outliers and feature correlations.
 
-**Visualizations:** Bar charts, line charts, histograms, box plots, scatter plots, pie charts, and heatmaps.
+**Visualizations:** Bar charts, line charts, histograms, box plots, scatter plots, pie charts and heatmaps.
 
-**Libraries Used:** Pandas, Matplotlib, and Seaborn.
+**Libraries:** Pandas, Matplotlib and Seaborn.
 
-*Note: The historical market-arrival dataset covers 2008–2017, with 2017 data available only through June. Predictions for later dates are experimental extrapolations based on historical observations and should not be treated as validated future market forecasts.*
+*Limitation: The historical market-arrival dataset covers 2008–2017, with 2017 data available only through June. Predictions for later dates are experimental extrapolations and should not be treated as validated future market forecasts.*
 
-## 📅 Module 3: Agricultural Supply Risk Classification
+---
 
-Developed an end-to-end machine learning pipeline to classify agricultural supply risk using historical agricultural production data.
+## 3. Agricultural Supply Risk Classification
 
-**Supply risk categories:**
-- Low Risk
-- Medium Risk
-- High Risk
+Developed an end-to-end machine learning pipeline to classify potential agricultural supply risk using historical agricultural production and yield information.
 
-**Models evaluated:**
+Supply Risk Categories :- Low Risk, Medium Risk, High Risk
+
+### Models Evaluated
+
 - Artificial Neural Network (ANN)
 - Random Forest Classifier
 - XGBoost Classifier
 
-**Final selected model:** Random Forest Classifier
+Selected Model :- **Random Forest Classifier**
 
-**Evaluation metrics:** Accuracy, Precision, Recall, F1-score, and Confusion Matrix.
+Model Artifact :- **models/module3/supply_risk_random_forest.pkl**
 
-**Model performance:**
+### Model Performance
 
 | Model | Test Accuracy |
 |---|---:|
@@ -137,47 +154,47 @@ Developed an end-to-end machine learning pipeline to classify agricultural suppl
 | XGBoost | 47.96% |
 | ANN | 38.28% |
 
-**Feature engineering:**
-- Previous-year production and yield
-- Production growth
-- Yield growth
-- Rolling average of previous three production observations
-- Historical crop, state, district, and season information
-- Future production change for generating the supply risk target
+Evaluation Metrics :- Accuracy, Precision, Recall, F1-score, Confusion Matrix
 
-**Prediction inputs:**
-State, District, Crop, Season, Crop Year, Area, Production, Yield, Previous Year Yield, Previous Three Observations Production Average, Previous Year Production, Production Growth, and Yield Growth.
+### Feature Engineering
 
-**Prediction output:** One of three supply risk categories: Low, Medium, or High.
+- Previous-year production and yield.
+- Production growth.
+- Yield growth.
+- Rolling average of previous three production observations.
+- Historical crop, state, district and season information.
+- Future production change for generating the supply risk target.
 
-**Final selected model artifact:** `models/module3/supply_risk_random_forest.pkl`
+### Dataset Split
 
-### Exploratory Data Analysis (EDA)
+A chronological split was used to evaluate the model on later observations.
 
-Performed EDA to understand production and yield patterns, seasonal variations, yearly trends, top-performing crops, and relationships between numerical features.
+| Dataset | Crop Years |
+|---|---|
+| Training | 2001–2009 |
+| Validation | 2010–2011 |
+| Testing | 2012–2014 |
 
-**Visualizations:** Histograms, scatter plots, line charts, bar charts, and heatmaps.
+### Exploratory Data Analysis
 
-**Libraries:** Pandas, Matplotlib, Seaborn.
+Analysed production and yield patterns, seasonal variations, yearly trends, top-performing crops and relationships between numerical features.
 
-### Model Evaluation
+**Visualizations:** Histograms, scatter plots, line charts, bar charts and heatmaps.
 
-Evaluated ANN, Random Forest, and XGBoost using a chronological dataset split to assess their ability to classify future supply risk categories.
+**Libraries:** Pandas, Matplotlib and Seaborn.
 
-The dataset was divided into:
-- Training: 2001–2009
-- Validation: 2010–2011
-- Testing: 2012–2014
+*Limitation: Supply risk categories represent relative future production-change patterns derived from historical data. They are not independently verified real-world food-security or supply-shortage labels. The model currently has modest predictive performance, so its predictions should be considered experimental.*
 
-Random Forest achieved the highest test accuracy of 48.68% among the evaluated models and was selected for the independent prediction workflow.
+---
 
-*Note: Supply risk categories represent relative future production-change patterns derived from historical data; they are not independently verified real-world food-security or supply-shortage labels. Model performance is currently modest, so predictions are experimental and should not be treated as reliable operational agricultural risk assessments.*
+## 4. Inventory Optimization
 
-## 📅 Module 4: Inventory Optimization
+Developed a budget-constrained inventory optimization system that calculates procurement requirements and recommends purchase quantities using current inventory, incoming supply, expected demand, purchase cost and available budget.
 
-A budget-constrained inventory optimization system that calculates procurement requirements and recommends purchase quantities based on current inventory, incoming supply, expected demand, purchase cost, and available budget.
+Unlike the first three modules, this module uses mathematical calculations and optimization rules rather than a trained machine learning model.
 
-**Key calculations:**
+### Key Calculations
+
 - Inventory Position
 - Required Order Quantity
 - Affordable Quantity
@@ -186,40 +203,137 @@ A budget-constrained inventory optimization system that calculates procurement r
 - Projected Inventory
 - Optimization Status
 
-**Approach:** Rule-based mathematical calculations and budget-constrained optimization.
+### Approach
 
-**Dataset:** Not required. The system uses user-provided inputs.
+Rule-based mathematical calculations and budget-constrained optimization.
 
+### Model Artifact
+
+Not applicable. The module does not require a trained ML model or external training dataset.
+
+---
 
 ## 🛠️ Technology Stack
 
-- **Programming:** Python, SQL
-- **Data Processing:** Pandas, NumPy
-- **Machine Learning:** Scikit-learn, XGBoost, LightGBM, CatBoost
-- **Deep Learning:** ANN
-- **Visualization:** Matplotlib, Seaborn
-- **Model Persistence:** Joblib
-- **Version Control:** Git, GitHub
+| Category | Technologies |
+|---|---|
+| Programming | Python, SQL |
+| Data Processing | Pandas, NumPy |
+| Machine Learning | Scikit-learn, XGBoost, LightGBM, CatBoost |
+| Deep Learning | Artificial Neural Networks |
+| Visualization | Matplotlib, Seaborn |
+| Model Persistence | Joblib |
+| Frontend / Dashboard | Streamlit |
+| Testing | Pytest |
+| Containerization | Docker |
+| Image Registry | Docker Hub |
+| Version Control | Git, GitHub |
 
-**Planned tools:** MLflow, FastAPI, Docker, AWS, GitHub Actions, Streamlit.
+---
 
-## 🏗️ Development Roadmap
+## 🐳 Docker Containerization
 
-- [x] Project architecture
-- [x] Module 1: Agricultural production forecasting
-- [x] Module 2: Market arrival forecasting
-- [x] Module 3: Supply risk prediction
-- [x] Module 4: Inventory optimization
-- [x] Streamlit dashboard development
-- [x] Unit testing
-- [ ] Integration testing
-- [ ] Docker containerization
-- [ ] GitHub Actions CI/CD
-- [ ] Cloud deployment (Streamlit Community Cloud / Railway)
+The Streamlit application has been containerized using Docker to provide a consistent execution environment across different machines.
+
+### Docker Implementation
+
+- Python 3.11 slim base image.
+- Installation of required system libraries, including `libgomp1` for CatBoost.
+- Python dependency installation using `requirements.txt`.
+- Packaging of application source code, trained models and required datasets.
+- Streamlit configured to run on port `8501`.
+- `.dockerignore` configured to exclude unnecessary files from the Docker build context.
+
+### 🐳 Docker Commands
+
+```powershell
+# 1. Build Docker image
+docker build -t agrisupply-intelligence .
+
+# 2. Tag image for Docker Hub
+docker tag agrisupply-intelligence sujithvarma/agrisupply-intelligence:v1
+
+# 3. Run container
+docker run -d --name agrisupply-app -p 8501:8501 agrisupply-intelligence
+
+# 4. Stop container
+docker stop agrisupply-app
+
+# 5. Start existing container
+docker start agrisupply-app
+
+# 6. Remove container
+docker rm agrisupply-app
+
+# 7. Push image to Docker Hub
+docker push sujithvarma/agrisupply-intelligence:v1
+
+# 8. Pull image from Docker Hub
+docker pull sujithvarma/agrisupply-intelligence:v1
+
+# 9. Remove local image
+docker rmi agrisupply-intelligence
+```
+
+**Docker Hub:** https://hub.docker.com/r/sujithvarma/agrisupply-intelligence
+
+**Application:** http://localhost:8501
+
+---
+
+## 🧪 Testing
+
+Automated tests are organized into unit and integration test suites using Pytest.
+
+### Unit Testing
+
+Validates individual module functionality independently.
+
+```powershell
+python -m pytest tests/unit/ -v
+```
+
+### Integration Testing
+
+Validates interactions between components and module workflows.
+
+```powershell
+python -m pytest tests/integration/ -v
+```
+
+### Run the Complete Test Suite (Unit testing & Integration testing)
+
+```powershell
+python -m pytest tests/ -v
+```
+
+---
+
+## 🚀 Development Roadmap
+
+- [x] Project architecture and modular development.
+- [x] Agricultural production forecasting.
+- [x] Food-grain market arrival forecasting.
+- [x] Agricultural supply risk classification.
+- [x] Inventory optimization.
+- [x] Streamlit dashboard development.
+- [x] Unit testing.
+- [x] Integration testing.
+- [x] Docker containerization.
+- [x] Docker Hub image publishing.
+- [ ] GitHub Actions CI/CD automation.
+- [ ] Cloud deployment.
+- [ ] Model monitoring and experiment tracking.
+
+---
 
 ## 📌 Project Status
 
-Modules 1–4 Implemented | Overall Project In Development
+**Four modules implemented | Unit and integration tests completed | Docker containerization completed | Docker Hub image published.**
+
+GitHub Actions automation, cloud deployment and model monitoring remain planned enhancements.
+
+---
 
 ## 👨‍💻 Author
 
