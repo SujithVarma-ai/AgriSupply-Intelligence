@@ -72,7 +72,7 @@ def predict_production(
             "Future prediction year must be after 2015."
         )
 
-    if not np.isfinite(area) or area >= 0:
+    if not np.isfinite(area) or area <= 0:
         raise ValueError(
             "Cultivated area must be greater than zero."
         )
