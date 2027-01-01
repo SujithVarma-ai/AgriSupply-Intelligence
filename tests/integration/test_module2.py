@@ -1,49 +1,39 @@
 import math
+import joblib
 import pandas as pd
 
 from src.module2.predict_arrivals import (
-    load_resources,
+    MODEL_FILE,
     predict_arrivals
 )
 
 
 def test_market_arrival_prediction_integration():
 
-    # Step 1: Load actual model and dataset
-    model, df = load_resources()
+    # Step 1: Load the actual trained CatBoost model
+    model = joblib.load(MODEL_FILE)
 
-    # Step 2: Find a valid market series
-    grouped = df.groupby(
-        ["Commodity", "State", "District", "Market"]
-    )
-
-    valid_group = next(
-        group
-        for _, group in grouped
-        if len(group) >= 3
-    )
-
-    latest_record = valid_group.sort_values(
-        "Reported_Date"
-    ).iloc[-1]
-
-    commodity = latest_record["Commodity"]
-    state = latest_record["State"]
-    district = latest_record["District"]
-    market = latest_record["Market"]
-
-    forecast_date = (
-        pd.to_datetime(latest_record["Reported_Date"])
-        + pd.Timedelta(days=1)
-    ).strftime("%Y-%m-%d")
+    # Step 2: Create representative historical market data
+    df = pd.DataFrame({
+        "Commodity": ["Rice", "Rice", "Rice"],
+        "State": ["Telangana", "Telangana", "Telangana"],
+        "District": ["Hyderabad", "Hyderabad", "Hyderabad"],
+        "Market": ["Market A", "Market A", "Market A"],
+        "Reported_Date": pd.to_datetime([
+            "2026-12-28",
+            "2026-12-29",
+            "2026-12-30"
+        ]),
+        "Arrivals_Tonnes": [100.0, 120.0, 110.0]
+    })
 
     # Step 3: Generate prediction
     result = predict_arrivals(
-        commodity,
-        state,
-        district,
-        market,
-        forecast_date,
+        "Rice",
+        "Telangana",
+        "Hyderabad",
+        "Market A",
+        "2026-12-31",
         model,
         df
     )
@@ -51,10 +41,10 @@ def test_market_arrival_prediction_integration():
     # Step 4: Verify prediction result
     assert isinstance(result, dict)
 
-    assert result["Commodity"] == commodity
-    assert result["State"] == state
-    assert result["District"] == district
-    assert result["Market"] == market
+    assert result["Commodity"] == "Rice"
+    assert result["State"] == "Telangana"
+    assert result["District"] == "Hyderabad"
+    assert result["Market"] == "Market A"
 
     assert isinstance(
         result["Predicted_Arrivals_Tonnes"],
